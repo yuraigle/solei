@@ -18,7 +18,7 @@ let cantFlee: boolean = false;
 const rxCantFlee: RegExp[] = [
   /^ПАНИКА ОВЛАДЕЛА ВАМИ\. Вы не смогли сбежать!/,
   /^Невидимые оковы мешают вам сбежать\./,
-  / вашу попытку заколоть его!$/,
+  / вашу попытку заколоть (его|ее|их)!$/,
 ];
 for (const rx of rxCantFlee) {
   registerTrigger(rx, () => (cantFlee = true));

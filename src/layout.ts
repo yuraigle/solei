@@ -22,10 +22,13 @@ const talks: RegExp[] = [
   /^\[оффтоп\] /,
 ];
 
+const spamTalkers: string[] = ["Иван-кузнец", "Знахарь", "Кухарь"];
+
 for (const rx of talks) {
-  registerTrigger(rx, (_m, lineCL) =>
-    wecho(2, `[${tsfmt()}] ` + lineCL + clr("")),
-  );
+  registerTrigger(rx, (m, lineCL) => {
+    if (spamTalkers.some((name) => m[0]!.startsWith(name + " "))) return;
+    wecho(2, `[${tsfmt()}] ` + lineCL + clr(""));
+  });
 }
 
 // лут в окно №3
