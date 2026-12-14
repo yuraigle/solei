@@ -34,10 +34,10 @@ for (const rx of talks) {
 // лут в окно №3
 registerTrigger(/^[А-ЯЁ][а-яё]+ взял.? (.+) из трупа (.*)$/, (m, lineCL) => {
   if (m[1]?.match(/^[а-я ]+ куну?$/)) return;
-  wecho(3, `[${tsfmt()}] ` + lineCL);
+  wecho(3, `[${tsfmt()}] ` + lineCL + clr(""));
 });
 registerTrigger(/^На земле остал.?с. лежать (.*)\.$/, (m, lineCL) => {
-  wecho(3, `[${tsfmt()}] ` + lineCL);
+  wecho(3, `[${tsfmt()}] ` + lineCL + clr(""));
 });
 
 // Убитые мобы и опыт в окно №4
@@ -61,5 +61,5 @@ registerTrigger(/^За выполнение задания вы получили
 });
 
 registerTrigger(/^Вы получили (\d+) медн.. грив..\.$/, (m, lineCL) => {
-  wecho(4, `[${tsfmt()}] ${clr("O")}${lineCL}${clr("0")}`);
+  wecho(4, `[${tsfmt()}] ${clr("O")}${lineCL}` + clr(""));
 });
