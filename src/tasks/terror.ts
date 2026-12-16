@@ -89,10 +89,10 @@ export const startTerror = (endsVnum?: number, excludes?: number[]): void => {
   sendLine("см");
 };
 
-const stopTerror = (msg: string): void => {
+export const stopTerror = (msg?: string): void => {
   terrorActive = false;
   terrorPaused = false;
-  showMe(msg);
+  if (msg) showMe(msg);
 };
 
 let moveLockedAt: number = 0; // лок на повторное движение

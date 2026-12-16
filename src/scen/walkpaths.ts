@@ -9,12 +9,21 @@ import {
 import { getCurrentScenario, getRoomState, setCurrentScenario } from "../state";
 import {
   isTerrorActive,
+  stopTerror,
   toggleTerror,
   toggleTerrorPause,
 } from "../tasks/terror";
 import { Scenario } from "./Scenario";
 
 const scenariosMap: Map<number, string> = new Map();
+
+const startScenario = (scen: Scenario, label: string): void => {
+  if (isTerrorActive()) stopTerror();
+  scen.resume();
+  setCurrentScenario(scen);
+  showMe(`Запущен сценарий ${label}`);
+  sendLine("см");
+};
 
 export const loadRoadsFromFile = (filename: string): void => {
   try {
@@ -27,9 +36,7 @@ export const loadRoadsFromFile = (filename: string): void => {
         const roadName = name;
         const content = lines.join("\n");
         registerAlias("_" + roadName, () => {
-          setCurrentScenario(Scenario.fromText(content));
-          showMe(`Запущен сценарий ${roadName}`);
-          sendLine("см");
+          startScenario(Scenario.fromText(content), roadName);
         });
         count++;
       }
@@ -107,7 +114,5 @@ registerBindkey("F11", () => {
     return;
   }
 
-  setCurrentScenario(Scenario.fromFile(file));
-  showMe(`Запущен сценарий ${file}`);
-  sendLine("см");
+  startScenario(Scenario.fromFile(file), file);
 });
