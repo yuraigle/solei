@@ -7,6 +7,7 @@ registerTrigger(new RegExp("^(" + dirs + "): +закрыто \\((.+)\\)\\."), (m
   const where = m[1]!;
   let what = m[2]!;
   what = what.replace(/^.+\s+/, "");
+  sendLine(`отп ${what} ${where}`);
   sendLine(`отк ${what} ${where}`);
 });
 
