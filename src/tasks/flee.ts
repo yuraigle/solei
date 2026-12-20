@@ -9,6 +9,7 @@ import { DIR, type Dir } from "../domain/RoomsGraph";
 import { PRIOR_STABER_FLEE } from "../actionsQueue";
 import { rxMobGone } from "../state/mobs";
 import { isBattlePrompt, isGamePrompt } from "../utils";
+import { isTerrorActive } from "./terror";
 
 let lastCmdSent: number = 0;
 let battleVnum: number = 0; // клетка, где шёл последний бой
@@ -44,6 +45,7 @@ const findVisitedDir = (vnum: number): Dir | null => {
 registerPromptHook((prompt: string) => {
   if (!isGamePrompt(prompt)) return false;
   if (!isBattlePrompt(prompt)) return false;
+  if (!isTerrorActive()) return false; // бежим только при обходе террором
 
   battleVnum = getRoomState().vnum;
   preferredDir = findVisitedDir(battleVnum);
